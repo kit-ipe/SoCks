@@ -288,7 +288,11 @@ class ZynqMP_AMD_Vivado_logicc_Builder(AMD_Builder):
                 identifier=f"function-{inspect.currentframe().f_code.co_name}-success"
             ),
         ) and not self._build_validator.check_rebuild_bc_config(
-            keys=[["external_tools", "xilinx"], ["blocks", self.block_id, "project", "name"]]
+            keys=[
+                ["external_tools", "xilinx"],
+                ["blocks", self.block_id, "project", "name"],
+                ["blocks", self.block_id, "project", "ignore_timing"],
+            ]
         ):
             pretty_print.print_build("No need to rebuild the Vivado Project. No altered source files detected...")
             return
@@ -311,6 +315,8 @@ class ZynqMP_AMD_Vivado_logicc_Builder(AMD_Builder):
             else:
                 raise ValueError(f"Unexpected container tool: {self._container_tool}")
 
+            ignore_timing_flag = "--ignore-timing" if self.block_cfg.project.ignore_timing else ""
+
             vivado_build_commands.extend(
                 [
                     f"export XILINXD_LICENSE_FILE={self._amd_license}",
@@ -320,7 +326,7 @@ class ZynqMP_AMD_Vivado_logicc_Builder(AMD_Builder):
                 + self._logicc_cfg_cmds
                 + [
                     f"cd {self._logicc_build_dir}",  # This is done to create the logicc logfiles in this dir
-                    f"logicc run {self.block_cfg.project.name}",
+                    f"logicc run {ignore_timing_flag} {self.block_cfg.project.name}",
                     "true",  # This is an ugly fix, but without it logicc sometimes gets stuck after synthesis (I think the issue is not really in logicc. It looks like Vivado simply does not return after finishing the job.)
                 ]
             )
