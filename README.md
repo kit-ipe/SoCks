@@ -1132,6 +1132,7 @@ vivado:
     import_src: "file:///home/marvin/Projects/SDR/SoCks/zcu216_demo_SoCks/vivado.tar.gz"
     name: "qup:zcu216_rfdc_full"
     logicc_branch: "master"
+    ignore_timing: true
   container:
     image: "logicc-env-alma8"
     registry: "local"
@@ -1151,6 +1152,7 @@ Key:
   - The file URI of a local file. In this case the string must start with `file://`. It is recommended to use absolute paths.
 - **project -> name**: Name of the logicc project. The format for regular projects is `<project>`. For grouped projects the format is `<group>:<project>`.
 - **project -> logicc_branch**: The branch in the logicc repo to be used
+- **project -> ignore_timing**: Call `logicc run` with the `--ignore-timing` flag to continue building the bitfile even if timing errors occur
 - **container -> image**: The container image to be used for building. The selection should be compatible with the version of the Vivado toolset you are using. The following images are available for this block:
   - `logicc-env-alma8`
 - **container -> namespace**: The namespace of the container image. If not specified, the default value is `socks-local`. This only needs to be changed if the image is to be retrieved from an online registry.

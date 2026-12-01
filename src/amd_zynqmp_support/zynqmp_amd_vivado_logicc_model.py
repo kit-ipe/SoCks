@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, ConfigDict
+from typing import Optional
 
 from abstract_builders.block_model import (
     Block_Model,
@@ -15,6 +16,11 @@ class ZynqMP_AMD_Vivado_logicc_Block_Project_Model(Block_Project_Model):
     build_srcs: Build_Srcs_Model = Block_Project_Model_Default_Fields.build_srcs
     name: str = Field(default=..., description="Name of the project")
     logicc_branch: str = Field(default=..., description="The branch in the logicc repo to be used")
+    ignore_timing: Optional[bool] = Field(
+        default=False,
+        description="Call 'logicc run' with the '--ignore-timing' flag to continue building "
+        "the bitfile even if timing errors occur",
+    )
 
 
 class ZynqMP_AMD_Vivado_logicc_Block_Model(Block_Model):
