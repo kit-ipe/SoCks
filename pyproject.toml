@@ -21,6 +21,7 @@ dependencies = [
     "argcomplete>=3.5.0",
     "pydantic>=2.9.2",
     "pyte>=0.8.2",
+    "packaging>=26.4",
 ]
 
 [tool.setuptools.package-data]
@@ -31,7 +32,7 @@ amd_versal_support = ["templates/**/*"]
 raspberrypi_support = ["templates/**/*"]
 
 [tool.setuptools_scm]
-version_scheme = "no-guess-dev"
+version_scheme = "guess-next-dev"
 local_scheme = "node-and-date"
 
 [tool.black]

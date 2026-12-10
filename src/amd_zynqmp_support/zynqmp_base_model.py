@@ -1,32 +1,20 @@
-from pydantic import BaseModel, Field, ConfigDict, StringConstraints, model_validator
+from pydantic import BaseModel, Field, ConfigDict, StringConstraints
 from typing import Optional, Literal
 from typing_extensions import Annotated
+
+from abstract_builders.base_model import (
+    Project_Model,
+    External_Tools_Settings_Model,
+    Dummy_Block_Model,
+)
 
 import multiprocessing
 
 
-class Project_Model(BaseModel):
+class ZynqMP_Project_Model(Project_Model):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    socks_version: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9.]+$")] = Field(
-        default=..., description="The appropriate SoCks version for this project"
-    )
     type: Literal["ZynqMP"] = Field(default=..., description="The unique identifier of the project type")
-    name: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9-]+$")] = Field(
-        default=..., description="The name of the project"
-    )
-
-
-class Make_Settings_Model(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-
-    max_build_threads: Annotated[int, Field(strict=True, gt=0)] = Field(
-        default=multiprocessing.cpu_count(),
-        description=(
-            "Number of Makefile recipes to be executed simultaneously "
-            "(If not specified, the number of CPU cores is used)"
-        ),
-    )
 
 
 class Xilinx_Tools_Settings_Model(BaseModel):
@@ -44,20 +32,10 @@ class Xilinx_Tools_Settings_Model(BaseModel):
     )
 
 
-class External_Tools_Settings_Model(BaseModel):
+class ZynqMP_External_Tools_Settings_Model(External_Tools_Settings_Model):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    container_tool: Literal["docker", "podman", "none"] = Field(
-        default=..., description="Container management tool to be used"
-    )
-    make: Optional[Make_Settings_Model] = Make_Settings_Model()
     xilinx: Xilinx_Tools_Settings_Model
-
-
-class Dummy_Block_Model(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-
-    builder: str = Field(default=..., description="Builder class to be used")
 
 
 class Blocks_Model(BaseModel):
@@ -78,6 +56,6 @@ class Blocks_Model(BaseModel):
 class ZynqMP_Base_Model(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    project: Project_Model
-    external_tools: External_Tools_Settings_Model
+    project: ZynqMP_Project_Model
+    external_tools: ZynqMP_External_Tools_Settings_Model
     blocks: Blocks_Model

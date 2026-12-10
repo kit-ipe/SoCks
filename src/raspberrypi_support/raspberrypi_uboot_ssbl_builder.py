@@ -191,10 +191,10 @@ class RaspberryPi_UBoot_SSBL_Builder(ZynqMP_AMD_UBoot_SSBL_Builder):
         """
 
         if self.project_cfg.project.rpi_model == "RPi_4B":
-            defconfig_target="rpi_4_defconfig"
+            defconfig_target = "rpi_4_defconfig"
         elif self.project_cfg.project.rpi_model == "RPi_5":
             # Maybe there will be an update with newer releases
-            defconfig_target="rpi_arm64_defconfig"
+            defconfig_target = "rpi_arm64_defconfig"
         else:
             raise ValueError(
                 f"The following Raspberry Pi Model is not supported: '{self.project_cfg.project.rpi_model}'"
