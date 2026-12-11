@@ -124,7 +124,7 @@ external_tools:
     version: "2024.2"
 project:
   name: "my-project"
-  socks_version: "== 1.0.0"
+  socks_version: "~= 1.0.0"
 ```
 
 The individual settings are explained in the [Project Configuration](#project-configuration) section.
@@ -174,7 +174,7 @@ external_tools:
 project:
   name: "my-project"
   type: ZynqMP
-  socks_version: "== 1.0.0"
+  socks_version: "~= 1.0.0"
 blocks:
   ...
 ```
