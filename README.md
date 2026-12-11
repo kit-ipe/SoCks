@@ -124,7 +124,7 @@ external_tools:
     version: "2024.2"
 project:
   name: "my-project"
-  socks_version: "0.0.post1.dev308"
+  socks_version: "~= 1.0.0"
 ```
 
 The individual settings are explained in the [Project Configuration](#project-configuration) section.
@@ -174,7 +174,7 @@ external_tools:
 project:
   name: "my-project"
   type: ZynqMP
-  socks_version: "0.0.post1.dev308"
+  socks_version: "~= 1.0.0"
 blocks:
   ...
 ```
@@ -200,7 +200,7 @@ Key:
     - **ZynqMP**: AMD ZynqMP devices
     - **Versal**: AMD Versal devices
     - **RaspberryPi**: Raspberry Pi SBCs. Currently, only Model 4 and Model 5 are supported.
-  - **socks_version**: Version of SoCks that must be used to build this project. Since SoCks is still in an early stage of development, breaking changes may occur at any time, requiring manual updates to the project configuration file. SoCks uses this setting to notify the user that the project configuration must be manually adjusted to be compatible with the version of SoCks being used (In most cases, only the version number in this field needs to be updated.). It is possible to set the value to `any` to skip this check.
+  - **socks_version**: Version(s) of SoCks that can be used to build this project. Specify the supported versions in a PEP 440-compliant format, such as `== 1.0.0` for a specific version, `== 1.0.1.dev306, == 1.0.1.dev308` for multiple specific versions, or `>= 1.0.0, < 2.0.0` for a version range. SoCks uses [semantic versioning](https://semver.org), which means that an increment of the first digit of the version number indicates incompatible changes. Therefore, it is generally recommended to specify at least the first digit of the version number in the project configuration. If you migrate your project to a new major version of SoCks, this may require manual changes to the project configuration.
 - **blocks**: List of blocks to be used in the project. For details see [Available Builders (ZynqMP)](#available-builders-zynqmp).
 
 #### User-Specific Extension

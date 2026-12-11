@@ -11,6 +11,8 @@ import argparse
 import yaml
 import pydantic
 import collections
+import packaging.specifiers
+import packaging.version
 
 import socks
 import socks.pretty_print as pretty_print
@@ -218,16 +220,28 @@ except pydantic.ValidationError as e:
     sys.exit(1)
 
 # Check project version
-if project_cfg_model.project.socks_version == "any":
-    coordinating_instance_warnings.append(
-        "The check that validates whether the project is compatible with the version of SoCks being used is "
-        "disabled because 'project -> socks_version' is set to 'any'."
+try:
+    tool_version = packaging.version.Version(importlib.metadata.version("socks"))
+except packaging.version.InvalidVersion as e:
+    pretty_print.print_error(
+        f"The version of your SoCKs installation is invalid: {str(e).removeprefix('Invalid version: ')}"
     )
-elif project_cfg_model.project.socks_version != importlib.metadata.version("socks").split("+", 1)[0]:
+    sys.exit(1)
+
+try:
+    project_version_set = packaging.specifiers.SpecifierSet(project_cfg_model.project.socks_version)
+except packaging.specifiers.InvalidSpecifier as e:
+    # This should never happen, because the strings should be validated in the pydantic model
+    pretty_print.print_error(
+        f"The specification of compatible SoCks versions in this project does not comply with PEP 440: {str(e).removeprefix('Invalid specifier: ')}"
+    )
+    sys.exit(1)
+
+if not project_version_set.contains(tool_version):
     pretty_print.print_error(
         "This project is not compatible with the version of SoCks used:\n"
-        f"\tSoCks version: '{importlib.metadata.version('socks').split('+', 1)[0]}'\n"
-        f"\tSoCks version required by the project: '{project_cfg_model.project.socks_version}'"
+        f"\tSoCks version: '{importlib.metadata.version('socks')}'\n"
+        f"\tSoCks version(s) specified by the project: '{project_cfg_model.project.socks_version}'"
     )
     sys.exit(1)
 
